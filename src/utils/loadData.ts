@@ -44,18 +44,24 @@ export interface LocaleData {
     links: Link[];
 }
 
-export async function loadLocaleData(locale: Locale): Promise<LocaleData> {
-    const experiences = await import(`../../public/data/${locale}/experiences.json`);
-    const education = await import(`../../public/data/${locale}/education.json`);
-    const technologies = await import(`../../public/data/${locale}/technologies.json`);
-    const languages = await import(`../../public/data/${locale}/languages.json`);
-    const links = await import(`../../public/data/${locale}/links.json`);
+// Bundled at build time; nothing under src/data is published as a static file.
+const files = import.meta.glob<unknown[]>('../data/*/*.json', {
+    eager: true,
+    import: 'default',
+});
 
+function read<T>(locale: Locale, name: keyof LocaleData): T[] {
+    const data = files[`../data/${locale}/${name}.json`];
+    if (!data) throw new Error(`Missing data file: src/data/${locale}/${name}.json`);
+    return data as T[];
+}
+
+export function loadLocaleData(locale: Locale): LocaleData {
     return {
-        experiences: experiences.default,
-        education: education.default,
-        technologies: technologies.default,
-        languages: languages.default,
-        links: links.default,
+        experiences: read<Experience>(locale, 'experiences'),
+        education: read<Education>(locale, 'education'),
+        technologies: read<Technology>(locale, 'technologies'),
+        languages: read<Language>(locale, 'languages'),
+        links: read<Link>(locale, 'links'),
     };
 }

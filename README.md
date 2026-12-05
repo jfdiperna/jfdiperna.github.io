@@ -4,22 +4,24 @@ Portfolio minimalista con sistema de internacionalización completo. Soporta tre
 
 ## Stack Técnico
 
-- **Framework:** Astro 5.15.1
+- **Framework:** Astro 7 (Node.js ≥ 22.23.4, ver `.nvmrc`)
 - **Routing i18n:** Sistema integrado con prefixDefaultLocale deshabilitado
 - **Optimización:** Imágenes en WebP, lazy loading, SEO completo
 - **Deploy:** GitHub Pages con workflow automatizado
+- **Mantenimiento:** CI con `astro check` + build en cada PR, Dependabot semanal (npm y GitHub Actions)
+- **SEO:** sitemap multi-idioma (`@astrojs/sitemap`) y `robots.txt`
 
 ## Estructura
 
 ```
-├── public/
+├── public/             # Archivos servidos tal cual (favicon, robots.txt)
+├── src/
+│   ├── assets/
+│   │   └── profile.jpg # Optimizada en build (WebP + JPG para og:image)
 │   ├── data/
 │   │   ├── en/         # Contenido en inglés
-│   │   ├── es/         # Contenido en español  
+│   │   ├── es/         # Contenido en español
 │   │   └── it/         # Contenido en italiano
-│   └── images/
-│       └── profile.jpg
-├── src/
 │   ├── components/
 │   │   └── LanguagePicker.astro
 │   ├── i18n/
@@ -28,18 +30,15 @@ Portfolio minimalista con sistema de internacionalización completo. Soporta tre
 │   ├── layouts/
 │   │   └── MainLayout.astro
 │   ├── pages/
-│   │   ├── index.astro     # Ruta: /
-│   │   ├── es/
-│   │   │   └── index.astro # Ruta: /es/
-│   │   └── it/
-│   │       └── index.astro # Ruta: /it/
+│   │   └── [...lang]/
+│   │       └── index.astro # Genera /, /es/ y /it/ con getStaticPaths
 │   ├── styles/
 │   │   ├── global.css
 │   │   ├── index.css
 │   │   └── language-picker.css
 │   └── utils/
 │       ├── colors.ts   # Constantes de color compartidas
-│       └── loadData.ts # Carga dinámica de datos por locale
+│       └── loadData.ts # Carga de datos por locale (import.meta.glob)
 └── astro.config.mjs
 ```
 
@@ -57,7 +56,7 @@ El script se ejecuta en el `<head>` antes de que cargue el contenido, evitando p
 
 ### Agregar un Nuevo Idioma
 
-1. Crea carpeta `public/data/fr/` con los JSON traducidos
+1. Crea carpeta `src/data/fr/` con los JSON traducidos
 2. Agrega `fr.json` en `src/i18n/locales/`
 3. Actualiza `src/i18n/utils.ts`:
 
@@ -69,6 +68,8 @@ El script se ejecuta en el `<head>` antes de que cargue el contenido, evitando p
        fr: 'Français',  // ← nuevo
    };
    
+   export const translations: Record<'en' | 'es' | 'it' | 'fr', Messages> = { en, es, it, fr };
+
    export const ogLocales: Record<Locale, string> = {
        en: 'en_US',
        es: 'es_ES',
@@ -77,19 +78,19 @@ El script se ejecuta en el `<head>` antes de que cargue el contenido, evitando p
    };
    ```
 
-4. Crea `src/pages/fr/index.astro`
-5. Actualiza `astro.config.mjs`:
+4. Actualiza `astro.config.mjs`:
 
    ```javascript
    i18n: {
        defaultLocale: 'en',
        locales: ['en', 'es', 'it', 'fr'],  // ← agregar fr
    }
+   // y en sitemap({ i18n: { locales: { ..., fr: 'fr-FR' } } })
    ```
 
 ## Actualizar Contenido
 
-Los archivos JSON en `public/data/{locale}/` controlan todo el contenido:
+Los archivos JSON en `src/data/{locale}/` controlan todo el contenido:
 
 ### experiences.json
 
@@ -233,6 +234,7 @@ Cada página incluye:
 ```bash
 npm install          # Instalar dependencias
 npm run dev          # Desarrollo (localhost:4321)
+npm run check        # Chequeo de tipos (astro check)
 npm run build        # Build de producción
 npm run preview      # Preview del build
 ```
@@ -245,7 +247,7 @@ El repositorio incluye GitHub Actions (`.github/workflows/deploy.yml`) que hace 
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- Node version: 18.x
+- Node version: 22.x
 
 Compatible con Vercel, Netlify, Cloudflare Pages.
 
