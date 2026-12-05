@@ -1,15 +1,16 @@
 ---
 import "../styles/global.css";
 import "../styles/index.css";
-import { Image } from "astro:assets";
-import profileImage from "../../public/images/profile.jpg";
+import { Image, getImage } from "astro:assets";
+import profileImage from "../assets/profile.jpg";
 import { COLORS } from "../utils/colors";
 
 import {
 	useTranslations,
 	ogLocales,
 	defaultLang,
-	translations,
+	locales,
+	translatePath,
 	type Locale,
 } from "../i18n/utils";
 import { loadLocaleData } from "../utils/loadData";
@@ -22,15 +23,26 @@ interface Props {
 const { currentLang } = Astro.props;
 const t = useTranslations(currentLang);
 const { experiences, education, technologies, languages, links } =
-	await loadLocaleData(currentLang);
+	loadLocaleData(currentLang);
 const footerLinks = links;
 
-// SEO: Generate alternate URLs for hreflang
-const baseUrl = Astro.site?.toString().replace(/\/$/, "");
-const currentPath = Astro.url.pathname;
-const canonicalURL = new URL(currentPath, baseUrl + "/");
+// SEO: canonical + alternate URLs
+const site = Astro.site ?? Astro.url;
+const canonicalURL = new URL(Astro.url.pathname, site);
+const alternates = locales.map((lang) => ({
+	lang,
+	href: new URL(translatePath("/", lang), site).toString(),
+}));
+const defaultURL = new URL(translatePath("/", defaultLang), site).toString();
 
-const locales = Object.keys(translations) as Locale[];
+// Social preview image: optimized, absolute URL
+const ogImage = await getImage({
+	src: profileImage,
+	width: 400,
+	height: 400,
+	format: "jpg",
+});
+const ogImageURL = new URL(ogImage.src, site).toString();
 ---
 
 <html
@@ -50,6 +62,25 @@ const locales = Object.keys(translations) as Locale[];
 					return locales.includes(base) ? base : null;
 				}
 
+				// First supported language from the browser's preference list
+				function detectBrowserLanguage() {
+					const candidates = navigator.languages?.length
+						? navigator.languages
+						: [navigator.language];
+					for (const candidate of candidates) {
+						const base = getBaseLanguage(candidate);
+						if (base) return base;
+					}
+					return null;
+				}
+
+				function pathFor(lang) {
+					return lang === defaultLang ? "/" : `/${lang}/`;
+				}
+
+				// Do not redirect crawlers/bots; each locale has its own indexable URL
+				if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+
 				// Check if user has already set a preference
 				const preferredLang = localStorage.getItem("preferredLanguage");
 
@@ -59,26 +90,16 @@ const locales = Object.keys(translations) as Locale[];
 						locales.includes(preferredLang) &&
 						preferredLang !== currentLang
 					) {
-						const newPath =
-							preferredLang === defaultLang
-								? "/"
-								: `/${preferredLang}/`;
-						window.location.replace(newPath);
+						window.location.replace(pathFor(preferredLang));
 					}
 				} else {
 					// First visit: try to detect browser language
-					const browserLang = getBaseLanguage(
-						navigator.language || navigator.userLanguage,
-					);
+					const browserLang = detectBrowserLanguage();
 
 					if (browserLang && browserLang !== currentLang) {
 						// Save the detected language as preference
 						localStorage.setItem("preferredLanguage", browserLang);
-						const newPath =
-							browserLang === defaultLang
-								? "/"
-								: `/${browserLang}/`;
-						window.location.replace(newPath);
+						window.location.replace(pathFor(browserLang));
 					} else if (currentLang !== defaultLang) {
 						// User is on a non-default language page but browser doesn't match
 						// Save current page language to prevent future redirects
@@ -118,25 +139,19 @@ const locales = Object.keys(translations) as Locale[];
 		/>
 
 		<!-- Hreflang for SEO -->
-		<link
-			rel="alternate"
-			hreflang="en"
-			href={`${baseUrl}/`}
-		/>
-		<link
-			rel="alternate"
-			hreflang="es"
-			href={`${baseUrl}/es/`}
-		/>
-		<link
-			rel="alternate"
-			hreflang="it"
-			href={`${baseUrl}/it/`}
-		/>
+		{
+			alternates.map(({ lang, href }) => (
+				<link
+					rel="alternate"
+					hreflang={lang}
+					href={href}
+				/>
+			))
+		}
 		<link
 			rel="alternate"
 			hreflang="x-default"
-			href={`${baseUrl}/`}
+			href={defaultURL}
 		/>
 
 		<!-- Open Graph / Facebook -->
@@ -162,7 +177,7 @@ const locales = Object.keys(translations) as Locale[];
 		/>
 		<meta
 			property="og:image"
-			content={new URL("/images/profile.jpg", Astro.url)}
+			content={ogImageURL}
 		/>
 
 		<!-- Twitter -->
@@ -184,7 +199,7 @@ const locales = Object.keys(translations) as Locale[];
 		/>
 		<meta
 			name="twitter:image"
-			content={new URL("/images/profile.jpg", Astro.url)}
+			content={ogImageURL}
 		/>
 
 		<!-- JSON-LD Structured Data -->
@@ -196,13 +211,13 @@ const locales = Object.keys(translations) as Locale[];
 				name: t("meta.title"),
 				description: t("meta.description"),
 				url: canonicalURL.toString(),
-				image: new URL("/images/profile.jpg", Astro.url).toString(),
+				image: ogImageURL,
 				sameAs: links
 					.filter((link) => !link.download)
 					.map((link) =>
 						link.url.startsWith("http")
 							? link.url
-							: new URL(link.url, baseUrl + "/").toString(),
+							: new URL(link.url, site).toString(),
 					),
 				jobTitle: t("hero.subtitle"),
 				worksFor: experiences[0]
