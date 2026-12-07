@@ -8,6 +8,7 @@ export interface Experience {
     endDate: string;
     location: string;
     description: string;
+    highlights?: string[];
 }
 
 export interface Education {
@@ -21,7 +22,10 @@ export interface Education {
 
 export interface Technology {
     name: string;
-    icon: string;
+}
+
+export interface About {
+    paragraphs: string[];
 }
 
 export interface Language {
@@ -37,6 +41,7 @@ export interface Link {
 }
 
 export interface LocaleData {
+    about: About;
     experiences: Experience[];
     education: Education[];
     technologies: Technology[];
@@ -45,6 +50,7 @@ export interface LocaleData {
 }
 
 export async function loadLocaleData(locale: Locale): Promise<LocaleData> {
+    const about = await import(`../../public/data/${locale}/about.json`);
     const experiences = await import(`../../public/data/${locale}/experiences.json`);
     const education = await import(`../../public/data/${locale}/education.json`);
     const technologies = await import(`../../public/data/${locale}/technologies.json`);
@@ -52,9 +58,10 @@ export async function loadLocaleData(locale: Locale): Promise<LocaleData> {
     const links = await import(`../../public/data/${locale}/links.json`);
 
     return {
+        about: about.default,
         experiences: experiences.default,
         education: education.default,
-        technologies: technologies.default,
+        technologies: technologies.default as Technology[],
         languages: languages.default,
         links: links.default,
     };

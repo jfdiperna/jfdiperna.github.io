@@ -1,34 +1,50 @@
 [
     {
-        "name": "JavaScript",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+        "name": "C#"
     },
     {
-        "name": "TypeScript",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+        "name": ".NET Core"
     },
     {
-        "name": "React",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+        "name": "Entity Framework"
     },
     {
-        "name": "Astro",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/astro/astro-original.svg"
+        "name": "PostgreSQL"
     },
     {
-        "name": "C#",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
+        "name": "React"
     },
     {
-        "name": "Entity Framework",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg"
+        "name": "TypeScript"
     },
     {
-        "name": "PostgreSQL",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+        "name": "JavaScript"
     },
     {
-        "name": "Docker",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+        "name": "Astro"
+    },
+    {
+        "name": "Docker"
+    },
+    {
+        "name": "Git"
+    },
+    {
+        "name": "Claude Code"
+    },
+    {
+        "name": "Análisis de requerimientos"
+    },
+    {
+        "name": "User stories"
+    },
+    {
+        "name": "Scrum / Agile"
+    },
+    {
+        "name": "Mentoring"
+    },
+    {
+        "name": "Comunicación con el cliente"
     }
 ]
