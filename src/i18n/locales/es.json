@@ -1,16 +1,18 @@
 {
     "hero": {
         "greeting": "¡Hola, soy Joaquín!",
-        "subtitle": "Ingeniero de Software"
+        "subtitle": "Sub-Tech Lead · Full-Stack .NET & React",
+        "tagline": "7 años desarrollando software para un cliente de EE.UU. del sector de laboratorios analíticos."
     },
     "nav": {
         "contact": "Contáctame"
     },
     "sections": {
+        "about": "Sobre mí",
         "experience": "Experiencia",
+        "skills": "Skills",
         "education": "Educación",
-        "languages": "Idiomas",
-        "technologies": "Tecnologías"
+        "languages": "Idiomas"
     },
     "buttons": {
         "seeMore": "ver más",
@@ -18,8 +20,9 @@
         "scrollToTop": "Volver arriba"
     },
     "meta": {
-        "title": "Joaquín - Ingeniero de Software",
-        "description": "Portfolio de Joaquín - Ingeniero de Software"
+        "name": "Joaquín Di Perna",
+        "title": "Joaquín Di Perna - Sub-Tech Lead · Full-Stack .NET & React",
+        "description": "Ingeniero en Sistemas con 7 años de experiencia full-stack en C# .NET y React. Sub-Tech Lead: requerimientos, user stories y guía de un grupo de desarrolladores."
     },
     "labels": {
         "grade": "Promedio"

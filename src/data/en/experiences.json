@@ -1,12 +1,20 @@
 [
     {
-        "position": "Software Engineer",
+        "position": "Sub-Tech Lead · Full-Stack Developer",
         "company": "Primero Systems Inc",
         "employmentType": "Full-time",
         "startDate": "Dec 2019",
         "endDate": "Present",
         "location": "Remote",
-        "description": "Since joining the company, I have actively participated in a project for a client in the analytical laboratory sector. In my role, I have performed various tasks related to software development, troubleshooting technical issues, and direct communication with the client for gathering requirements and defining effective solutions. I work with technologies such as C# .NET Core, ReactJS, PostgreSQL, among others. Additionally, for over a year, I have taken on technical sub-leadership responsibilities within a team, coordinating a small group of developers, providing technical support, and collaborating in task planning and supervision."
+        "description": "Software development for a US client in the analytical laboratory industry. I started as a full-stack developer and currently serve as a Sub-Tech Lead within the team.",
+        "highlights": [
+            "Guide a group of 4 developers through story implementation, under the coordination of the Tech Lead.",
+            "Analyze the requirements documented by the client and turn them into user stories with acceptance criteria.",
+            "Daily contact with the client (in English) to clarify requirements and validate solutions.",
+            "Full-stack development with C# .NET Core, React and PostgreSQL.",
+            "Provide technical support to the team and review the code of implemented stories.",
+            "Use AI tools to speed up development and the writing of stories and documentation."
+        ]
     },
     {
         "position": "Software Developer",
@@ -15,15 +23,24 @@
         "startDate": "Apr 2017",
         "endDate": "Mar 2019",
         "location": "Rosario, Santa Fe, Argentina - On-site",
-        "description": "For nearly two years, I worked on-site as part of a small team, actively contributing to the development, maintenance, and support of a proprietary ERP system. My responsibilities included implementing new features, troubleshooting issues, optimizing internal processes, and customizing the system based on the needs of various clients, such as gas stations, supermarkets, hotels, and campgrounds. This was my first experience as a developer and gave me the opportunity to work in real production environments, handling both backend tasks and user interaction to ensure the system operated in a stable and efficient manner."
+        "description": "Development, maintenance and support of a proprietary ERP system as part of a small team. My first experience as a developer in production environments.",
+        "highlights": [
+            "Implemented new features and resolved issues.",
+            "Customized the system for clients in different industries: gas stations, supermarkets, hotels and campgrounds.",
+            "Worked directly with users to keep the system running reliably."
+        ]
     },
     {
         "position": "Technical Support",
         "company": "Dirección General de Fiscalización del Transporte de la Municipalidad de Rosario",
         "employmentType": "Internship",
-        "startDate": "July 2016",
-        "endDate": "March 2017",
+        "startDate": "Jul 2016",
+        "endDate": "Mar 2017",
         "location": "Rosario, Santa Fe, Argentina - On-site",
-        "description": "Responsible for the maintenance of workstations, the installation and configuration of new terminals, as well as structured cabling and integration of network peripherals, ensuring their proper functioning within the infrastructure."
+        "description": "Infrastructure and workstation support.",
+        "highlights": [
+            "Maintained, installed and configured workstations.",
+            "Structured cabling and integration of network peripherals."
+        ]
     }
 ]

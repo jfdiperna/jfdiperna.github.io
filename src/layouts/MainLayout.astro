@@ -22,7 +22,7 @@ interface Props {
 
 const { currentLang } = Astro.props;
 const t = useTranslations(currentLang);
-const { experiences, education, technologies, languages, links } =
+const { about, experiences, education, technologies, languages, links } =
 	loadLocaleData(currentLang);
 const footerLinks = links;
 
@@ -113,6 +113,10 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 			rel="icon"
 			type="image/svg+xml"
 			href="/favicon.svg"
+		/>
+		<link
+			rel="apple-touch-icon"
+			href="/apple-touch-icon.png"
 		/>
 		<meta
 			name="viewport"
@@ -208,7 +212,7 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 			set:html={JSON.stringify({
 				"@context": "https://schema.org",
 				"@type": "Person",
-				name: t("meta.title"),
+				name: t("meta.name"),
 				description: t("meta.description"),
 				url: canonicalURL.toString(),
 				image: ogImageURL,
@@ -231,6 +235,7 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 					name: edu.institution,
 				})),
 				knowsLanguage: languages.map((lang) => lang.name),
+				knowsAbout: technologies.map((tech) => tech.name),
 			})}
 		/>
 
@@ -267,15 +272,27 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 				<div class="profile-image">
 					<Image
 						src={profileImage}
-						alt={t("meta.title")}
-						width={200}
-						height={200}
+						alt={t("meta.name")}
+						width={512}
+						height={512}
 						loading="eager"
 						format="webp"
 					/>
 				</div>
 				<h1>{t("hero.greeting")}</h1>
 				<p class="subtitle">{t("hero.subtitle")}</p>
+				<p class="tagline">{t("hero.tagline")}</p>
+			</section>
+
+			<!-- About Section -->
+			<section class="section">
+				<hr />
+				<h2>{t("sections.about")}</h2>
+				{
+					about.paragraphs.map((paragraph) => (
+						<p class="about-paragraph">{paragraph}</p>
+					))
+				}
 			</section>
 
 			<!-- Experience Section -->
@@ -307,9 +324,29 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 									{t("buttons.seeMore")}
 								</button>
 							</div>
+							{exp.highlights && exp.highlights.length > 0 && (
+								<ul class="highlights">
+									{exp.highlights.map((highlight) => (
+										<li>{highlight}</li>
+									))}
+								</ul>
+							)}
 						</article>
 					))
 				}
+			</section>
+
+			<!-- Skills Section -->
+			<section class="section">
+				<hr />
+				<h2>{t("sections.skills")}</h2>
+				<ul class="chips">
+					{
+						technologies.map((tech) => (
+							<li class="chip">{tech.name}</li>
+						))
+					}
+				</ul>
 			</section>
 
 			<!-- Education Section -->
@@ -350,30 +387,6 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 				}
 			</section>
 
-			<!-- Technologies Section -->
-			<section class="section">
-				<hr />
-				<h2>{t("sections.technologies")}</h2>
-				<div class="technologies-grid">
-					{
-						technologies.map((tech) => (
-							<div
-								class="technology-item"
-								title={tech.name}
-							>
-								<img
-									src={tech.icon}
-									alt={tech.name}
-									loading="lazy"
-									width="40"
-									height="40"
-								/>
-								<span>{tech.name}</span>
-							</div>
-						))
-					}
-				</div>
-			</section>
 		</main>
 
 		<!-- Footer / Links -->
@@ -436,12 +449,8 @@ const ogImageURL = new URL(ogImage.src, site).toString();
 			const description = document.getElementById(targetId);
 			if (!description) return;
 
-			const lineHeight = parseFloat(
-				getComputedStyle(description).lineHeight,
-			);
-			const maxHeight = lineHeight * 3;
-
-			if (description.scrollHeight <= maxHeight) {
+			// Hide the button when the clamped text is not actually truncated
+			if (description.scrollHeight <= description.clientHeight + 1) {
 				button.classList.add("hidden");
 			}
 

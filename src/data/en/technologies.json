@@ -1,34 +1,50 @@
 [
     {
-        "name": "JavaScript",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/javascript/javascript-original.svg"
+        "name": "C#"
     },
     {
-        "name": "TypeScript",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/typescript/typescript-original.svg"
+        "name": ".NET Core"
     },
     {
-        "name": "React",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/react/react-original.svg"
+        "name": "Entity Framework"
     },
     {
-        "name": "Astro",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/astro/astro-original.svg"
+        "name": "PostgreSQL"
     },
     {
-        "name": "C#",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/csharp/csharp-original.svg"
+        "name": "React"
     },
     {
-        "name": "Entity Framework",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/dotnetcore/dotnetcore-original.svg"
+        "name": "TypeScript"
     },
     {
-        "name": "PostgreSQL",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/postgresql/postgresql-original.svg"
+        "name": "JavaScript"
     },
     {
-        "name": "Docker",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/docker/docker-original.svg"
+        "name": "Astro"
+    },
+    {
+        "name": "Docker"
+    },
+    {
+        "name": "Git"
+    },
+    {
+        "name": "Claude Code"
+    },
+    {
+        "name": "Requirements analysis"
+    },
+    {
+        "name": "User stories"
+    },
+    {
+        "name": "Scrum / Agile"
+    },
+    {
+        "name": "Mentoring"
+    },
+    {
+        "name": "Client communication"
     }
 ]
